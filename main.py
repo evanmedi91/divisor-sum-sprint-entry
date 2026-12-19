@@ -126,6 +126,10 @@ def sigma(n):
     cached = _cache.get(n)
     if cached is not None:
         return cached
+    if n < 4:
+        # sigma(2) = 3 and sigma(3) = 4; skip the machinery.
+        _cache[n] = n + 1
+        return n + 1
     x = n
     factors = {}
     for p in _SMALL_PRIMES:
